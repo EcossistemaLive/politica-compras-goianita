@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Compras | Casa Goianita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f13;
+      --surface: #141a23;
+      --surface2: #1c2533;
+      --gold: #c5a059;
+      --gold-light: #e2c47a;
+      --green: #008f51;
+      --green-light: #4ade80;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --border: rgba(255,255,255,0.07);
+      --serif: 'Playfair Display', serif;
+      --sans: 'Inter', sans-serif;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0b0f13 0%, #12181f 60%, #0f1a10 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 5rem 8rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197,160,89,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(0,143,81,0.15);
+      border: 1px solid rgba(0,143,81,0.35);
+      color: var(--green-light);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 3.2rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-top: 1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hero-meta-item .label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .hero-meta-item .value {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    section {
+      padding: 4rem 8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+      max-width: 620px;
+    }
+
+    /* ── PRINCÍPIOS ── */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: border-color 0.25s;
+    }
+
+    .principle-card:hover { border-color: rgba(197,160,89,0.3); }
+
+    .principle-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: rgba(197,160,89,0.2);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1;
+    }
+
+    .principle-card h4 {
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .principle-card p {
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.55;
+    }
+
+    /* ── GOVERNANÇA ── */
+    .gov-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin-bottom: 2.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .gov-node {
+      flex: 1;
+      min-width: 130px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .gov-node:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .gov-node:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+
+    .gov-node:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.1rem;
+      z-index: 1;
+    }
+
+    .gov-node .role {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .gov-node .name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gov-node .action {
+      font-size: 0.72rem;
+      color: var(--gold);
+      margin-top: 0.4rem;
+    }
+
+    .gov-rule {
+      background: rgba(0,143,81,0.06);
+      border: 1px solid rgba(0,143,81,0.2);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .gov-rule strong { color: var(--green-light); }
+
+    /* ── ALÇADAS ── */
+    .alcadas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .alcada-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      border-top: 3px solid;
+    }
+
+    .alcada-card.op  { border-top-color: var(--green); }
+    .alcada-card.ger { border-top-color: var(--gold); }
+    .alcada-card.est { border-top-color: var(--blue); }
+
+    .alcada-card .tier {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .alcada-card.op  .tier { color: var(--green-light); }
+    .alcada-card.ger .tier { color: var(--gold); }
+    .alcada-card.est .tier { color: #60a5fa; }
+
+    .alcada-card .valor {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .alcada-card .quem {
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .alcada-card ul {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .alcada-card ul li::before {
+      content: '· ';
+      color: var(--gold);
+    }
+
+    /* ── FLUXO / TIMELINE ── */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      transition: border-color 0.25s;
+    }
+
+    .flow-step:hover { border-color: rgba(197,160,89,0.25); }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: rgba(197,160,89,0.2);
+      line-height: 1;
+      min-width: 2.2rem;
+      font-weight: 700;
+    }
+
+    .flow-step h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .flow-step p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .flow-step .who {
+      display: inline-block;
+      background: rgba(197,160,89,0.1);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── KPIs ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .kpi-card .kpi-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .kpi-card .kpi-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-card .kpi-target {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .kpi-card .kpi-freq {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── FORNECEDOR ── */
+    .supplier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .checklist h4 {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .checklist-item:last-child { border-bottom: none; }
+
+    .check-icon { color: var(--green-light); font-size: 0.9rem; min-width: 1rem; margin-top: 0.05rem; }
+
+    .block-list {
+      background: rgba(239,68,68,0.05);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .block-list h4 {
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .block-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(239,68,68,0.1);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .block-item:last-child { border-bottom: none; }
+    .block-icon { color: var(--red); font-size: 0.9rem; min-width: 1rem; margin-top: 0.05rem; }
+
+    /* ── ÉTICA ── */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .ethics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+
+    .ethics-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .ethics-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+    .ethics-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+    .ethics-card .highlight { color: var(--gold-light); font-weight: 600; }
+
+    /* ── MATCHING ── */
+    .matching-flow {
+      display: flex;
+      gap: 0;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .match-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 2rem;
+      text-align: center;
+      min-width: 180px;
+    }
+
+    .match-box .icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .match-box .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .match-box .name { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-top: 0.2rem; }
+
+    .match-eq {
+      font-size: 1.8rem;
+      color: var(--gold);
+      padding: 0 1rem;
+      font-weight: 300;
+    }
+
+    .match-result {
+      background: rgba(0,143,81,0.1);
+      border: 1px solid rgba(0,143,81,0.3);
+      border-radius: 10px;
+      padding: 1.4rem 2rem;
+      text-align: center;
+      min-width: 180px;
+    }
+
+    .match-result .icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .match-result .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .match-result .name { font-size: 0.9rem; font-weight: 600; color: var(--green-light); margin-top: 0.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    footer .brand {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    footer .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero, section, footer { padding-left: 2rem; padding-right: 2rem; }
+      .principles-grid, .alcadas, .kpi-grid, .ethics-grid { grid-template-columns: 1fr 1fr; }
+      .flow-grid, .supplier-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+      .gov-flow { flex-direction: column; }
+      .gov-node::after { display: none; }
+      .gov-node:first-child, .gov-node:last-child, .gov-node { border-radius: var(--radius); }
+      .matching-flow { flex-direction: column; gap: 0.5rem; }
+      .match-eq { padding: 0.3rem 0; }
+    }
+
+    @media (max-width: 600px) {
+      .principles-grid, .alcadas, .kpi-grid, .ethics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Documento Normativo Interno · 2026</div>
+    <h1>Política de <span>Compras</span><br>e Compliance</h1>
+    <p>Framework operacional para aquisição de mercadorias e serviços nas unidades Av. 85, T4, Loja 135 e canal Olist.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Versão</span>
+        <span class="value">2026.01</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Vigência</span>
+        <span class="value">A partir de Abril/2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Aprovação</span>
+        <span class="value">Comitê Gestor</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Revisão</span>
+        <span class="value">Anual</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCÍPIOS -->
+  <section>
+    <div class="section-label">Base da Política</div>
+    <h2 class="section-title">6 Princípios Inegociáveis</h2>
+    <p class="section-sub">Toda decisão de compra deve estar ancorada nesses princípios. Violações são tratadas como infração disciplinar.</p>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-num">01</div>
+        <h4>Competitividade</h4>
+        <p>Mínimo de 3 cotações para compras acima de R$1.000. Sem concorrência, sem aprovação.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">02</div>
+        <h4>Margem em Primeiro Lugar</h4>
+        <p>Nenhum pedido aprovado sem validação de margem e preço de venda estimado registrado no sistema.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">03</div>
+        <h4>Ruptura Zero na Curva A</h4>
+        <p>Reposição automática dos itens de maior giro, parametrizada no ERP / Olist.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">04</div>
+        <h4>Integridade Absoluta</h4>
+        <p>Limite de brindes: R$100. Acima disso, declaração obrigatória ao Comitê Gestor.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">05</div>
+        <h4>Sistema como Lei</h4>
+        <p>Planilhas paralelas não têm validade operacional. O ERP / Olist é a única fonte da verdade.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">06</div>
+        <h4>Curadoria veta, Buyer negocia</h4>
+        <p>Nenhum SKU novo entra no catálogo sem aprovação formal da Curadoria de Produto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANÇA -->
+  <section>
+    <div class="section-label">Segregação de Funções</div>
+    <h2 class="section-title">Quem faz o quê</h2>
+    <p class="section-sub">Cada papel possui responsabilidades exclusivas — ninguém negocia e aprova ao mesmo tempo.</p>
+    <div class="gov-flow">
+      <div class="gov-node">
+        <div class="role">Demanda</div>
+        <div class="name">Gerência de Loja / Estoquista</div>
+        <div class="action">Abre Requisição</div>
+      </div>
+      <div class="gov-node">
+        <div class="role">Negociação</div>
+        <div class="name">Comprador (Buyer)</div>
+        <div class="action">Cotação + Mapa</div>
+      </div>
+      <div class="gov-node">
+        <div class="role">Produto</div>
+        <div class="name">Curadoria</div>
+        <div class="action">Aprova novo SKU</div>
+      </div>
+      <div class="gov-node">
+        <div class="role">Aprovação</div>
+        <div class="name">Comitê Gestor</div>
+        <div class="action">Autoriza por alçada</div>
+      </div>
+      <div class="gov-node">
+        <div class="role">Cadastro</div>
+        <div class="name">Inteligência de Dados</div>
+        <div class="action">ERP + Olist</div>
+      </div>
+      <div class="gov-node">
+        <div class="role">Pagamento</div>
+        <div class="name">Financeiro</div>
+        <div class="action">3-way Matching</div>
+      </div>
+    </div>
+    <div class="gov-rule">
+      <span>⚖️</span>
+      <span><strong>Regra de ouro:</strong> Quem negocia não aprova. Quem aprova não paga. Quem cadastra não compra.</span>
+    </div>
+  </section>
+
+  <!-- ALÇADAS -->
+  <section>
+    <div class="section-label">Limites de Autorização</div>
+    <h2 class="section-title">Alçadas de Decisão</h2>
+    <p class="section-sub">Compras acima de R$5.000 exigem aprovação eletrônica no sistema — sem aprovação manual.</p>
+    <div class="alcadas">
+      <div class="alcada-card op">
+        <div class="tier">Operacional</div>
+        <div class="valor">Até R$5.000</div>
+        <div class="quem">Comprador + Gerente de Loja</div>
+        <ul>
+          <li>Reposição de linha</li>
+          <li>Itens parametrizados no ERP</li>
+          <li>Petty cash</li>
+        </ul>
+      </div>
+      <div class="alcada-card ger">
+        <div class="tier">Gerencial</div>
+        <div class="valor">R$5.001 – R$30.000</div>
+        <div class="quem">Comitê Gestor</div>
+        <ul>
+          <li>Novos SKUs e fornecedores</li>
+          <li>Compras sazonais de volume</li>
+          <li>Contratos de médio prazo</li>
+        </ul>
+      </div>
+      <div class="alcada-card est">
+        <div class="tier">Estratégico</div>
+        <div class="valor">Acima de R$30.000</div>
+        <div class="quem">Comitê Gestor + Diretoria</div>
+        <ul>
+          <li>Capex (reformas, equipamentos)</li>
+          <li>Contratos anuais</li>
+          <li>Exclusividades de marca</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUXO -->
+  <section>
+    <div class="section-label">POP-COMPRAS-001</div>
+    <h2 class="section-title">As 10 Etapas do Processo</h2>
+    <p class="section-sub">Cada compra — do petty cash ao pedido estratégico — segue exatamente este fluxo, sem exceções não documentadas.</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="who">Gerência · Estoquista</div>
+          <h4>Identificação da Necessidade</h4>
+          <p>Requisição aberta no sistema com SKU, quantidade, justificativa e prazo. Só avança se estoque estiver abaixo do mínimo parametrizado.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="who">Sistema · Financeiro</div>
+          <h4>Verificação Orçamentária</h4>
+          <p>Sistema valida se a requisição está dentro do budget da categoria. Fora do budget → Comitê Gestor decide.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="who">Comprador (Buyer)</div>
+          <h4>Cotação e Negociação</h4>
+          <p>Mínimo de 3 cotações para compras acima de R$5.000. Mapa Comparativo preenchido e anexado ao processo.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="who">Comprador · Financeiro</div>
+          <h4>Validação de Margem</h4>
+          <p>Custo líquido + preço de venda estimado calculados. Margem abaixo do mínimo bloqueia o pedido.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">05</div>
+        <div>
+          <div class="who">Alçada correspondente</div>
+          <h4>Aprovação do Pedido de Compra</h4>
+          <p>Workflow eletrônico no sistema. Aprovação registrada com nome, data e hora. PC recusado retorna à cotação.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">06</div>
+        <div>
+          <div class="who">Comprador</div>
+          <h4>Emissão do PC</h4>
+          <p>Pedido formal no sistema com fornecedor, SKUs, preços, condições, data de entrega e centro de custo.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">07</div>
+        <div>
+          <div class="who">Estoque · Recebimento</div>
+          <h4>Recebimento Físico</h4>
+          <p>Conferência quantitativa e qualitativa. Frágeis conferidos na frente do transportador. Bipar no sistema imediatamente.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">08</div>
+        <div>
+          <div class="who">Financeiro</div>
+          <h4>3-Way Matching</h4>
+          <p>PC × Nota de Recebimento × Nota Fiscal. Qualquer divergência bloqueia o pagamento automaticamente.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">09</div>
+        <div>
+          <div class="who">Financeiro</div>
+          <h4>Liberação do Pagamento</h4>
+          <p>Somente após matching completo e aprovação eletrônica. Proibido PIX avulso sem vínculo a PC registrado.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">10</div>
+        <div>
+          <div class="who">Comprador</div>
+          <h4>Avaliação do Fornecedor</h4>
+          <p>Prazo, conformidade e nota registrados. Dois ciclos com nota ≤ 2 → revisão de contrato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATCHING -->
+  <section>
+    <div class="section-label">Controle de Pagamento</div>
+    <h2 class="section-title">3-Way Matching — Regra Absoluta</h2>
+    <p class="section-sub">Nenhum pagamento é liberado sem que os três documentos estejam conciliados e aprovados eletronicamente no sistema.</p>
+    <div class="matching-flow">
+      <div class="match-box">
+        <div class="icon">📋</div>
+        <div class="label">Documento 1</div>
+        <div class="name">Pedido de Compra</div>
+      </div>
+      <div class="match-eq">×</div>
+      <div class="match-box">
+        <div class="icon">📦</div>
+        <div class="label">Documento 2</div>
+        <div class="name">Nota de Recebimento</div>
+      </div>
+      <div class="match-eq">×</div>
+      <div class="match-box">
+        <div class="icon">🧾</div>
+        <div class="label">Documento 3</div>
+        <div class="name">Nota Fiscal</div>
+      </div>
+      <div class="match-eq">=</div>
+      <div class="match-result">
+        <div class="icon">✅</div>
+        <div class="label">Resultado</div>
+        <div class="name">Pagamento Liberado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORNECEDORES -->
+  <section>
+    <div class="section-label">Homologação</div>
+    <h2 class="section-title">Gestão de Fornecedores</h2>
+    <p class="section-sub">Nenhum fornecedor é ativado sem homologação completa. Fornecedores com recorrência de problemas são bloqueados automaticamente.</p>
+    <div class="supplier-grid">
+      <div class="checklist">
+        <h4>✅ Documentação para cadastro</h4>
+        <div class="checklist-item"><span class="check-icon">✓</span>CNPJ ativo + Contrato Social</div>
+        <div class="checklist-item"><span class="check-icon">✓</span>Certidão de regularidade fiscal (CND Federal, Estadual, Municipal)</div>
+        <div class="checklist-item"><span class="check-icon">✓</span>Certidão trabalhista (CNDT)</div>
+        <div class="checklist-item"><span class="check-icon">✓</span>Adesão ao Código de Conduta de Fornecedores Goianita (assinado)</div>
+        <div class="checklist-item"><span class="check-icon">✓</span>Ficha técnica de produtos + certificados (INMETRO / ABNT quando aplicável)</div>
+        <div class="checklist-item"><span class="check-icon">✓</span>Amostra aprovada pela Curadoria de Produto (para novos itens)</div>
+      </div>
+      <div class="block-list">
+        <h4>🚫 Motivos de bloqueio automático</h4>
+        <div class="block-item"><span class="block-icon">✕</span>3 entregas consecutivas com atraso superior a 5 dias úteis</div>
+        <div class="block-item"><span class="block-icon">✕</span>Produto recebido em não conformidade com a amostra aprovada</div>
+        <div class="block-item"><span class="block-icon">✕</span>Avaria oculta não declarada no recebimento</div>
+        <div class="block-item"><span class="block-icon">✕</span>Qualquer violação do Código de Conduta</div>
+        <div class="block-item"><span class="block-icon">✕</span>Certidões fiscais ou trabalhistas vencidas e não renovadas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTICA -->
+  <section>
+    <div class="section-label">Integridade</div>
+    <h2 class="section-title">Ética e Conflito de Interesses</h2>
+    <p class="section-sub">Alinhado ao Master Book Título I — as mesmas regras que valem para compras externas valem aqui.</p>
+    <div class="ethics-grid">
+      <div class="ethics-card">
+        <div class="icon">🎁</div>
+        <h4>Limite de Brindes</h4>
+        <p>Máximo de <span class="highlight">R$100,00</span> por ocorrência. Acima disso, declaração obrigatória ao Comitê Gestor antes de aceitar.</p>
+      </div>
+      <div class="ethics-card">
+        <div class="icon">🚫</div>
+        <h4>Proibições Absolutas</h4>
+        <p>Viagens, hospedagem, comissões pessoais, presentes para familiares — <span class="highlight">qualquer vantagem</span> que possa influenciar decisões.</p>
+      </div>
+      <div class="ethics-card">
+        <div class="icon">⚖️</div>
+        <h4>Conflito de Interesses</h4>
+        <p>Comprador com parentesco ou participação em fornecedor <span class="highlight">se declara impedido</span> e aguarda decisão do Comitê Gestor.</p>
+      </div>
+      <div class="ethics-card">
+        <div class="icon">📢</div>
+        <h4>Canal de Denúncia</h4>
+        <p>Relato confidencial ao Comitê Gestor. Garantia de <span class="highlight">não retaliação</span> e tratamento estruturado de todas as denúncias.</p>
+      </div>
+      <div class="ethics-card">
+        <div class="icon">🔒</div>
+        <h4>LGPD</h4>
+        <p>Dados de representantes tratados apenas para fins de compras e contratos. Contratos incluem <span class="highlight">cláusula LGPD padrão</span>.</p>
+      </div>
+      <div class="ethics-card">
+        <div class="icon">⚡</div>
+        <h4>Sanções</h4>
+        <p>Colaboradores: advertência → suspensão → demissão por justa causa. Fornecedores: bloqueio imediato e rescisão contratual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section>
+    <div class="section-label">Monitoramento</div>
+    <h2 class="section-title">KPIs de Compras</h2>
+    <p class="section-sub">Dashboards apresentados mensalmente ao Comitê Gestor com planos de ação para desvios.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-meta">Disponibilidade</div>
+        <div class="kpi-name">Ruptura de Curva A</div>
+        <div class="kpi-target">&lt; 3%</div>
+        <div class="kpi-freq">Monitorado semanalmente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-meta">Velocidade</div>
+        <div class="kpi-name">Lead Time médio</div>
+        <div class="kpi-target">≤ 7 dias úteis</div>
+        <div class="kpi-freq">Monitorado mensalmente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-meta">Eficiência</div>
+        <div class="kpi-name">Saving por categoria</div>
+        <div class="kpi-target">≥ 5%</div>
+        <div class="kpi-freq">Monitorado trimestralmente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-meta">Rentabilidade</div>
+        <div class="kpi-name">Margem realizada vs. planejada</div>
+        <div class="kpi-target">Desvio ≤ 2%</div>
+        <div class="kpi-freq">Monitorado mensalmente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-meta">Qualidade</div>
+        <div class="kpi-name">Índice de Conformidade de Fornecedores</div>
+        <div class="kpi-target">≥ 90%</div>
+        <div class="kpi-freq">Monitorado trimestralmente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-meta">Pós-venda</div>
+        <div class="kpi-name">Devoluções por não conformidade</div>
+        <div class="kpi-target">≤ 2%</div>
+        <div class="kpi-freq">Monitorado mensalmente</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="brand">CASA GOIANITA · 73 Anos</div>
+    <div class="meta">
+      Política de Compras e Compliance · Versão 2026.01<br>
+      Aprovação: Comitê Gestor · Revisão Anual<br>
+      Documento Confidencial e Normativo
+    </div>
+  </footer>
+
+</body>
+</html>
